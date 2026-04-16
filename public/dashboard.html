@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AuthSystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        .nav-glass {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+        .profile-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-glass sticky top-0 z-50 px-8 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold gradient-text bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">AuthSystem</h1>
+        <a href="/auth/logout" class="bg-red-500/10 text-red-400 border border-red-500/20 px-6 py-2 rounded-xl font-semibold hover:bg-red-500 hover:text-white transition-all">Logout</a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto mt-20 p-6">
+        <div class="profile-card rounded-3xl p-10 flex flex-col items-center text-center shadow-2xl">
+            <div class="w-24 h-24 gradient-bg rounded-full flex items-center justify-center text-3xl font-bold mb-6" id="avatarLetter">
+                U
+            </div>
+            <h2 class="text-4xl font-bold mb-2" id="userName">Loading...</h2>
+            <p class="text-slate-400 text-lg mb-8" id="userEmail">Please wait...</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full mt-8">
+                <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                    <p class="text-slate-500 text-sm uppercase tracking-wider font-bold mb-1">Status</p>
+                    <p class="text-green-400 font-semibold">Active & Secured</p>
+                </div>
+                <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
+                    <p class="text-slate-500 text-sm uppercase tracking-wider font-bold mb-1">Last Login</p>
+                    <p class="text-white font-semibold">Just now</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        fetch('/api/currentUser')
+            .then(res => res.json())
+            .then(data => {
+                if (data.loggedIn) {
+                    document.getElementById('userName').textContent = data.user.fullName;
+                    document.getElementById('userEmail').textContent = data.user.email;
+                    document.getElementById('avatarLetter').textContent = data.user.fullName.charAt(0).toUpperCase();
+                } else {
+                    window.location.href = '/';
+                }
+            })
+            .catch(err => {
+                console.error('Error fetching user:', err);
+                window.location.href = '/';
+            });
+    </script>
+</body>
+</html>
